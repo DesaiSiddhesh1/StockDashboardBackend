@@ -1,0 +1,23 @@
+package com.example.StockDashboard.service;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+@Service
+public class StockService {
+
+    private static final String API_KEY = "30b788d81a3542d69dacb3fdca2511a5";
+
+    public String getStockData(String symbol) {
+
+        RestTemplate restTemplate = new RestTemplate();
+
+        String url =
+            "https://api.twelvedata.com/quote"
+            + "?symbol=" + symbol
+            + "&exchange=NSE"
+            + "&apikey=" + API_KEY;
+
+        return restTemplate.getForObject(url, String.class);
+    }
+}

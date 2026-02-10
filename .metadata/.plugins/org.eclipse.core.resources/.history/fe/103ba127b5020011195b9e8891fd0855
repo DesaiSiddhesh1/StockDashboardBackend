@@ -1,0 +1,33 @@
+package com.example.StockDashboard.service;
+
+import org.springframework.http.*;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+@Service
+public class StockService {
+
+    public String getStockData(String symbol) {
+
+        RestTemplate restTemplate = new RestTemplate();
+
+        String url =
+                "https://www.nseindia.com/api/quote-equity?symbol=" + symbol;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("User-Agent", "Mozilla/5.0");
+        headers.set("Accept", "application/json");
+        headers.set("Referer", "https://www.nseindia.com/");
+
+        HttpEntity<String> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<String> response = restTemplate.exchange(
+                url,
+                HttpMethod.GET,
+                entity,
+                String.class
+        );
+
+        return response.getBody();
+    }
+}

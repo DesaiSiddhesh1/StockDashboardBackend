@@ -1,0 +1,5 @@
+package com.example.StockDashboard.service;
+
+public class StockService {
+
+}
