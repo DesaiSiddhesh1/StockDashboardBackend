@@ -6,7 +6,7 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class StockService {
 
-    private static final String API_KEY = "30b788d81a3542d69dacb3fdca2511a5";
+    private static final String API_KEY = "";
 
     public String getStockData(String symbol) {
 
